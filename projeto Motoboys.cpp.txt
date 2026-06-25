@@ -1,0 +1,104 @@
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+int main() {
+    float faturamento[10] = {0};
+    int opcao;
+
+    do {
+        cout << "\n===== MENU =====\n";
+        cout << "0 - Finalizar o dia\n";
+        cout << "1 - Informar entrega\n";
+        cout << "2 - Listar faturamentos\n";
+        cout << "3 - Listar comissoes\n";
+        cout << "4 - Motoboy destaque\n";
+        cout << "Opcao: ";
+        cin >> opcao;
+
+        switch(opcao) {
+
+        case 1: {
+            int moto;
+            float valor;
+
+            cout << "Numero do motoboy (1 a 10): ";
+            cin >> moto;
+
+            if (moto >= 1 && moto <= 10) {
+                cout << "Valor da entrega: R$ ";
+                cin >> valor;
+
+                faturamento[moto - 1] += valor;
+            } else {
+                cout << "Motoboy invalido!\n";
+            }
+            break;
+        }
+
+        case 2: {
+            float total = 0;
+
+            cout << fixed << setprecision(2);
+
+            for (int i = 0; i < 10; i++) {
+                cout << "Moto: " << i + 1
+                     << " - R$ " << faturamento[i] << endl;
+                total += faturamento[i];
+            }
+
+            cout << "Total: R$ " << total << endl;
+            break;
+        }
+
+        case 3: {
+            float totalComissoes = 0;
+
+            cout << fixed << setprecision(2);
+
+            for (int i = 0; i < 10; i++) {
+                float comissao = faturamento[i] * 0.10;
+
+                cout << "Moto: " << i + 1
+                     << " - Comissao: R$ "
+                     << comissao << endl;
+
+                totalComissoes += comissao;
+            }
+
+            cout << "Total de comissoes: R$ "
+                 << totalComissoes << endl;
+            break;
+        }
+
+        case 4: {
+            int destaque = 0;
+
+            for (int i = 1; i < 10; i++) {
+                if (faturamento[i] > faturamento[destaque]) {
+                    destaque = i;
+                }
+            }
+
+            cout << fixed << setprecision(2);
+            cout << "Moto que mais faturou: "
+                 << destaque + 1
+                 << " - R$ "
+                 << faturamento[destaque]
+                 << endl;
+            break;
+        }
+
+        case 0:
+            cout << "Dia finalizado!\n";
+            break;
+
+        default:
+            cout << "Opcao invalida!\n";
+        }
+
+    } while (opcao != 0);
+
+    return 0;
+}
